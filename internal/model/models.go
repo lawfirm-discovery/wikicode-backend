@@ -20,11 +20,11 @@ type Project struct {
 	ID           int       `json:"id" db:"id"`
 	Name         string    `json:"name" db:"name"`
 	Slug         string    `json:"slug" db:"slug"`
-	Description  string    `json:"description" db:"description"`
+	Description  *string   `json:"description" db:"description"`
 	OwnerID      int       `json:"owner_id" db:"owner_id"`
-	TechStack    string    `json:"tech_stack" db:"tech_stack"`
-	RevenueModel string    `json:"revenue_model" db:"revenue_model"` // JSON
-	License      string    `json:"license" db:"license"`
+	TechStack    *string   `json:"tech_stack" db:"tech_stack"`
+	RevenueModel *string   `json:"revenue_model" db:"revenue_model"` // JSON
+	License      *string   `json:"license" db:"license"`
 	Status       string    `json:"status" db:"status"` // active, archived, abandoned
 	Stars        int       `json:"stars" db:"stars"`
 	TotalRevenue float64   `json:"total_revenue" db:"total_revenue"`

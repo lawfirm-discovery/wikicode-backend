@@ -18,6 +18,14 @@ type ProjectHandler struct {
 	rdb *redis.Client
 }
 
+// Helper function to convert string to pointer
+func strPtr(s string) *string {
+	if s == "" {
+		return nil
+	}
+	return &s
+}
+
 func NewProjectHandler(db *sqlx.DB, rdb *redis.Client) *ProjectHandler {
 	return &ProjectHandler{
 		db:  db,
@@ -79,11 +87,11 @@ func (h *ProjectHandler) CreateProject(c *gin.Context) {
 	project := model.Project{
 		Name:         req.Name,
 		Slug:         slug,
-		Description:  req.Description,
+		Description:  strPtr(req.Description),
 		OwnerID:      userID.(int),
-		TechStack:    req.TechStack,
-		RevenueModel: req.RevenueModel,
-		License:      req.License,
+		TechStack:    strPtr(req.TechStack),
+		RevenueModel: strPtr(req.RevenueModel),
+		License:      strPtr(req.License),
 		Status:       "active",
 		Stars:        0,
 		TotalRevenue: 0.0,
