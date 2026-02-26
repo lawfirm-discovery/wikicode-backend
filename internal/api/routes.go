@@ -47,6 +47,7 @@ func SetupRoutes(r *gin.Engine, db *sqlx.DB, rdb *redis.Client, sm *sandbox.Mana
 	{
 		ai.POST("/generate", aiHandler.GenerateCode)
 		ai.POST("/modify", aiHandler.ModifyCode)
+		ai.POST("/chat", aiHandler.Chat)
 	}
 
 	// Sandbox routes
