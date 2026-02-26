@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"net/http"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -332,13 +331,13 @@ func (h *ProjectHandler) AddMember(c *gin.Context) {
 	}
 
 	// Check if member already exists
-	var exists bool
-	err = h.db.Get(&exists, "SELECT EXISTS(SELECT 1 FROM project_members WHERE project_id = $1 AND user_id = $2)", projectID, req.UserID)
+	var memberExists bool
+	err = h.db.Get(&memberExists, "SELECT EXISTS(SELECT 1 FROM project_members WHERE project_id = $1 AND user_id = $2)", projectID, req.UserID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
 		return
 	}
-	if exists {
+	if memberExists {
 		c.JSON(http.StatusConflict, gin.H{"error": "User is already a member"})
 		return
 	}

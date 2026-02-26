@@ -115,7 +115,7 @@ func (m *Manager) GetPreviewURL(sandboxID string) (string, error) {
 	return sandbox.PreviewURL, nil
 }
 
-func (m *Manager) createDockerContainer(sandboxID, template, port int) (string, error) {
+func (m *Manager) createDockerContainer(sandboxID, template string, port int) (string, error) {
 	ctx := context.Background()
 
 	// Default to Node.js template
